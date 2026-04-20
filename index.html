@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIK2JX & GIK2KM Knowledge Test</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    /* Light Mode (Data Dashboard Theme) */
+    --bg: #f8fafc;
+    --bg-grid: #e2e8f0;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text2: #475569;
+    --text3: #94a3b8;
+    --border: #e2e8f0;
+    --border2: #cbd5e1;
+
+    /* Primary: Tech Blue / Cyan */
+    --primary50: #f0f9ff;
+    --primary600: #0ea5e9;
+    --primary800: #075985;
+
+    /* Success / Correct: Emerald Green */
+    --teal50: #ecfdf5;
+    --teal600: #10b981;
+    --teal800: #064e3b;
+
+    /* Error / Warning: Rose Red */
+    --red50: #fff1f2;
+    --red600: #e11d48;
+    --red800: #881337;
+
+    /* Info / Multi-choice note: Amber */
+    --amber50: #fffbeb;
+    --amber600: #d97706;
+    --amber800: #78350f;
+
+    /* Sharp Tech Corners */
+    --radius: 6px;
+    --radius-lg: 10px;
+    
+    /* Typography */
+    --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Dark Mode (IDE / Hacker Theme) */
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --text2: #cbd5e1;
+      --text3: #64748b;
+      --border: #334155;
+      --border2: #475569;
+
+      /* Primary: Neon Cyan */
+      --primary50: #082f49;
+      --primary600: #38bdf8;
+      --primary800: #e0f2fe;
+
+      /* Success / Correct: Neon Emerald */
+      --teal50: #064e3b;
+      --teal600: #34d399;
+      --teal800: #ecfdf5;
+
+      /* Error / Warning: Neon Rose */
+      --red50: #4c0519;
+      --red600: #fb7185;
+      --red800: #fff1f2;
+
+      /* Info / Multi-choice note: Yellow */
+      --amber50: #78350f;
+      --amber600: #fbbf24;
+      --amber800: #fef3c7;
+    }
+  }
+
+  body { 
+    font-family: var(--font-main); 
+    background-color: var(--bg); 
+    /* Subtle graph grid for analytical feel */
+    background-image: radial-gradient(var(--bg-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text); 
+    font-size: 16px; 
+    line-height: 1.6; 
+    min-height: 100vh; 
+  }
+
+  /* Monospace for data-specific fields (numbers, tags) */
+  .q-num, .topbar-badge, .sec-badge, .score, .big-score, .qc-label, .stat-box .sv { 
+    font-family: var(--font-mono); 
+    letter-spacing: -0.5px;
+  }
+
+  h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; }
+  h2 { font-size: 18px; font-weight: 600; }
+  h3 { font-size: 16px; font-weight: 600; }
+  button { font-family: inherit; cursor: pointer; }
+  
+  .screen { display: none; max-width: 760px; margin: 0 auto; padding: 2rem 1rem; }
+  .screen.active { display: block; }
+  
+  .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 0.75rem 1rem; display: flex; align-items: center; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .topbar-title { font-size: 14px; font-weight: 600; color: var(--text2); flex: 1; text-transform: uppercase; letter-spacing: 1px; }
+  .topbar-badge { font-size: 12px; background: var(--primary50); color: var(--primary800); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--primary600); }
+  
+  .hero { background: var(--card); border-radius: var(--radius-lg); border: 1px solid var(--border); border-left: 4px solid var(--primary600); padding: 2rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+  .hero h1 { margin-bottom: 0.5rem; }
+  .hero p { font-size: 14px; color: var(--text2); margin-bottom: 1.25rem; }
+  
+  .social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .social-btn { display: flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: var(--radius); border: 1px solid var(--border2); background: var(--bg); color: var(--text); font-size: 13px; text-decoration: none; transition: all 0.15s; font-family: var(--font-mono); }
+  .social-btn:hover { background: var(--border); border-color: var(--text3); }
+  .social-btn svg { width: 16px; height: 16px; fill: var(--text); flex-shrink: 0; }
+  
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: var(--radius); border: 1px solid var(--border2); background: var(--card); color: var(--text); font-size: 14px; font-weight: 600; transition: all 0.15s, transform 0.1s; }
+  .btn:hover { background: var(--bg); border-color: var(--text3); }
+  .btn:active { transform: scale(0.98); }
+  
+  .btn-primary { background: var(--primary600); color: #fff; border-color: transparent; }
+  .btn-primary:hover { opacity: 0.9; background: var(--primary600); border-color: transparent; }
+  .btn-sm { padding: 6px 14px; font-size: 13px; }
+  
+  .results-section h2 { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text2); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .result-list { display: flex; flex-direction: column; gap: 8px; }
+  .result-item { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--text3); border-radius: var(--radius); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; font-size: 14px; transition: transform 0.1s; }
+  .result-item:hover { transform: translateX(2px); border-color: var(--border2); }
+  .result-item .label { color: var(--text); font-weight: 600; }
+  .result-item .meta { color: var(--text2); font-size: 12px; font-family: var(--font-mono); margin-top: 2px; }
+  .result-item .score { font-size: 13px; font-weight: 600; color: var(--teal800); background: var(--teal50); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--teal600); white-space: nowrap; }
+  .empty-state { font-size: 14px; color: var(--text3); padding: 1rem 0; font-family: var(--font-mono); }
+  
+  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 1rem; }
+  .quiz-card { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--primary600); border-radius: var(--radius); padding: 1.25rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+  .quiz-card:hover { border-color: var(--primary600); background: var(--primary50); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .quiz-card .qc-label { font-size: 11px; font-weight: 600; color: var(--primary600); text-transform: uppercase; margin-bottom: 8px; }
+  .quiz-card h3 { font-size: 15px; margin-bottom: 6px; }
+  .quiz-card p { font-size: 13px; color: var(--text2); line-height: 1.4; }
+  
+  .progress-wrap { margin-bottom: 1.5rem; }
+  .progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 6px; font-family: var(--font-mono); text-transform: uppercase; }
+  .progress-track { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary600); border-radius: 3px; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  
+  .section-header { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-left: 4px solid var(--text3); }
+  .section-header .sec-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+  .section-header h2 { font-size: 16px; margin-top: 2px; }
+  .section-header .sec-badge { font-size: 12px; background: var(--bg); color: var(--text2); padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border2); }
+  
+  .question-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+  .q-num { font-size: 12px; color: var(--primary600); margin-bottom: 10px; font-weight: 600; text-transform: uppercase; }
+  .q-text { font-size: 15px; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.5; color: var(--text); }
+  
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; text-align: left; transition: all 0.15s; line-height: 1.4; width: 100%; position: relative; overflow: hidden; }
+  .option-btn:hover:not(:disabled) { border-color: var(--primary600); background: var(--card); }
+  .option-btn .opt-letter { display: flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; border-radius: 4px; background: var(--border); font-size: 12px; font-weight: 600; color: var(--text2); flex-shrink: 0; font-family: var(--font-mono); }
+  
+  .option-btn.selected { background: var(--primary50); border-color: var(--primary600); box-shadow: inset 2px 0 0 var(--primary600); }
+  .option-btn.selected .opt-letter { background: var(--primary600); color: white; border: none; }
+  
+  .option-btn.correct { background: var(--teal50); border-color: var(--teal600); box-shadow: inset 2px 0 0 var(--teal600); }
+  .option-btn.correct .opt-letter { background: var(--teal600); color: white; border: none; }
+  
+  .option-btn.wrong { background: var(--red50); border-color: var(--red600); box-shadow: inset 2px 0 0 var(--red600); opacity: 0.8; }
+  .option-btn.wrong .opt-letter { background: var(--red600); color: white; border: none; }
+  .option-btn:disabled { cursor: default; }
+  
+  .multi-note { font-size: 12px; color: var(--amber800); margin-bottom: 12px; padding: 6px 10px; background: var(--amber50); border-left: 3px solid var(--amber600); border-radius: 0 var(--radius) var(--radius) 0; font-family: var(--font-mono); }
+  
+  .q-feedback { margin-top: 12px; font-size: 13px; padding: 10px 14px; border-radius: var(--radius); display: flex; align-items: center; gap: 8px; font-weight: 500; }
+  .q-feedback.ok { background: var(--teal50); color: var(--teal800); border: 1px solid var(--teal600); }
+  .q-feedback.err { background: var(--red50); color: var(--red800); border: 1px solid var(--red600); }
+  
+  .nav-row { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 2rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px dashed var(--border2); }
+  
+  .result-hero { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--primary600); border-radius: var(--radius-lg); padding: 2.5rem 2rem; text-align: center; margin-bottom: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+  .big-score { font-size: 56px; font-weight: 700; color: var(--primary600); line-height: 1; margin: 1rem 0 0.5rem; letter-spacing: -2px; }
+  .score-sub { font-size: 14px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+  
+  .grade-badge { display: inline-block; margin-top: 1.5rem; padding: 6px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+  .grade-vg { background: var(--teal50); color: var(--teal800); border: 1px solid var(--teal600); }
+  .grade-g  { background: var(--primary50); color: var(--primary800); border: 1px solid var(--primary600); }
+  .grade-u  { background: var(--red50); color: var(--red800); border: 1px solid var(--red600); }
+  
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 2rem; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1rem; text-align: center; }
+  .stat-box .sv { font-size: 24px; font-weight: 600; }
+  .stat-box .sl { font-size: 11px; color: var(--text2); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+  
+  .review-section { margin-bottom: 2rem; }
+  .review-section h3 { font-size: 13px; color: var(--text2); margin-bottom: 1rem; padding-bottom: 8px; border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+  .review-item { font-size: 13px; padding: 10px 12px; border-radius: var(--radius); margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start; border: 1px solid transparent; }
+  .review-item.ok { background: var(--teal50); color: var(--teal800); border-color: var(--teal600); }
+  .review-item.err { background: var(--red50); color: var(--red800); border-color: var(--red600); }
+  .review-icon { flex-shrink: 0; margin-top: 2px; font-weight: bold; font-family: var(--font-mono); }
+  
+  @media (max-width: 480px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .quiz-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-title">Data Analysis & Machine Learning Dashboard</span>
+  <span class="topbar-badge">v2.0.1</span>
+</div>
+
+<div id="screen-start" class="screen active">
+  <div class="hero">
+    <h1>Big Data, Data Analysis and GIS Systems</h1>
+    <p>Test your knowledge with questions extracted directly from the uploaded GIK2JX (GIS) and GIK2KM (Big Data/ML) exams. Select a dataset below to initiate data extraction.</p>
+    <div class="social-row">
+      <a href="https://github.com/SamirAh90" target="_blank" class="social-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub @SamirAh90 &nbsp;·&nbsp; Star &amp; Follow!
+      </a>
+      <a href="https://www.linkedin.com/in/samir-a-5081b0166/" target="_blank" class="social-btn">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <button class="btn btn-primary" onclick="showScreen('screen-select')">Initialize Test Sequence →</button>
+  </div>
+  <div class="results-section">
+    <h2>Session History</h2>
+    <div id="history-list" class="result-list"></div>
+  </div>
+</div>
+
+<div id="screen-select" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+    <h2>Select Dataset for Testing</h2>
+    <button class="btn btn-sm" onclick="showScreen('screen-start')">← Back</button>
+  </div>
+  <div class="quiz-grid" id="quiz-grid"></div>
+</div>
+
+<div id="screen-quiz" class="screen">
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="progress-label">Batch 1 of X</span>
+      <span id="progress-count">Node 0 of 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div class="section-header">
+    <div>
+      <div class="sec-label" id="sec-label">Clustering 1</div>
+      <h2 id="sec-title">–</h2>
+    </div>
+    <span class="sec-badge" id="sec-badge">0 nodes</span>
+  </div>
+  <div id="questions-container"></div>
+  <div class="nav-row">
+    <button class="btn btn-sm" onclick="goHome()">↩ Abort Process</button>
+    <button class="btn btn-primary" id="next-section-btn" onclick="nextSection()">Run Next Batch →</button>
+  </div>
+</div>
+
+<div id="screen-result" class="screen">
+  <div class="result-hero">
+    <p style="font-size:13px;color:var(--text2);font-family:var(--font-mono);text-transform:uppercase;" id="result-quiz-name">Test</p>
+    <div class="big-score" id="result-score">–</div>
+    <div class="score-sub" id="result-sub">Precision (Accuracy)</div>
+    <div class="grade-badge" id="result-grade"></div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="sv" id="stat-correct" style="color:var(--teal600)">–</div><div class="sl">True Positives</div></div>
+    <div class="stat-box"><div class="sv" id="stat-wrong" style="color:var(--red600)">–</div><div class="sl">Errors</div></div>
+    <div class="stat-box"><div class="sv" id="stat-pct" style="color:var(--primary600)">–</div><div class="sl">Accuracy %</div></div>
+  </div>
+  <div id="review-container"></div>
+  <div class="nav-row">
+    <button class="btn btn-sm" onclick="goHome()">↩ System Home</button>
+    <button class="btn btn-primary" onclick="retakeQuiz()">Rerun Model →</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   QUESTION BANK
+   All questions sourced EXACTLY from the provided HTML text containing:
+   - GIK2JX VT23 Tentamen
+   - GIK2KM Dugga A (VT23 & VT25)
+   - GIK2KM Dugga B (VT25)
+===================================================================== */
+const QB = {
+
+  /* ---- GIK2JX Tentamen VT23 ---- */
+  gik2jx: [
+    { text: "Vad är skillnaden mellan projected och geographic koordinatsystemkategorier?",
+      options: [
+        "Projected koordinatsystem konverterar geografiska koordinater till plana koordinater på en kartbild. Geographic koordinatsystem beskriver positioner i latitud och longitud.",
+        "Geographic koordinatsystem använder en kartprojektion för plana ytor. Projected använder latitud och longitud.",
+        "Det är ingen skillnad; båda används för 3D-modellering i QGIS.",
+        "Projected används utomhus medan geographic endast används inomhus."
+      ],
+      correct: 0 },
+    { text: "Buffertar används ofta i rumsliga analyser. Vad kan en buffert vara? (More than one answer)",
+      options: ["En yta kring ett attribut", "En yta kring ett geometriskt objekt.", "En polygon", "Ett topologiskt nätverk"],
+      correct: [0, 1, 2], multi: true },
+    { text: "What are the application of GPS survey? (write two examples)",
+      options: [
+        "1. Lantmätnig (för gränslinjer och topografiska drag) 2. Geografiska informationssystem (samla in geospatial data)",
+        "1. Web scraping 2. Text mining",
+        "1. Analysera textdokument 2. Träna Machine Learning modeller",
+        "1. Spåra vädermönster 2. Mäta djuphavsströmmar"
+      ],
+      correct: 0 },
+    { text: "Map projection can be displayed in a geodetic coordinate system - a current Swedish system is:",
+      options: ["Swereff 99 TM", "RT90", "WGS84", "ED50"],
+      correct: 0 },
+    { text: "Which of the following influences Error and Uncertainty for GPS data?",
+      options: ["All above (Human errors, Environmental characteristics, Instrument errors, etc.)", "Only receiver quality", "Only map scale", "Only satellite geometry"],
+      correct: 0 },
+    { text: "How we can collect the GPS data?",
+      options: ["All above (handheld, survey equipment, drones, etc.)", "Endast med smartphones", "Endast via satellitbilder", "Endast via NVDB"],
+      correct: 0 },
+    { text: "Överlagring (overlay) innebär:",
+      options: [
+        "att man lägger en karta över en annan för att se samvariation av olika objekt",
+        "att man ändrar en kartas projektion",
+        "att konvertera rasterdata till vektordata",
+        "att rita polygoner för hand"
+      ],
+      correct: 0 },
+    { text: "What is a geoid?",
+      options: [
+        "The level surface that best describes the earth's shape.",
+        "A perfectly round mathematical sphere.",
+        "A specific type of map projection.",
+        "A database for geographical data."
+      ],
+      correct: 0 },
+    { text: "Accuracy of GPS depends on which of the following factors (More than one answer)",
+      options: ["Receiver design features or quality", "Atmospheric conditions", "Satellite geometry", "Database software used"],
+      correct: [0, 1, 2], multi: true },
+    { text: "What are the overlay functions in (a), (b), (c) and (d)",
+      options: [
+        "(a) Union, (b) Intersect, (c) Symmetrical difference, (d) Identity",
+        "(a) Identity, (b) Union, (c) Buffer, (d) Dissolve",
+        "(a) Dissolve, (b) Substract, (c) Intersect, (d) Union",
+        "(a) Select, (b) Append, (c) Identity, (d) Union"
+      ],
+      correct: 0 },
+    { text: "Definiera kortfattat vad vektor strukturen är. Redogör också kortfattat för dess för- och nackdelar.",
+      options: [
+        "En datamodell för punkter, linjer och polygoner. Fördel: flexibel vid datafrågor. Nackdel: större filstorlek jämfört med rasterstruktur.",
+        "En datamodell med pixlar. Fördel: liten filstorlek. Nackdel: svårt med kontinuerliga ytor.",
+        "En relationsdatabas. Fördel: bra topologi. Nackdel: kräver internet.",
+        "Ett system för GPS-data. Fördel: hög precision. Nackdel: dåligt för kartritning."
+      ],
+      correct: 0 },
+    { text: "What are the applications of GPS? (write two example)",
+      options: [
+        "Inom fordonsövervakning (optimera rutter) och utomhusrekreation/sport.",
+        "Machine learning och data scraping.",
+        "Text mining och Sentiment analysis.",
+        "Bokföring och personalhantering."
+      ],
+      correct: 0 },
+    { text: "NVDB database is used by which of the following (More than one answer)",
+      options: ["Vägverket", "Lantmäteriet", "Kommuner", "Skogsbolag"],
+      correct: [0, 1, 2, 3], multi: true },
+    { text: "Definiera och förklara vad följande begrepp innebär: a) geometrisk data b) attribut data",
+      options: [
+        "a) Information om geografisk position/form. b) Information som beskriver egenskaper (icke geografisk info).",
+        "a) Tabellinformation. b) Bilder och rasterfiler.",
+        "a) Kvalitativ data. b) Kvantitativ data.",
+        "a) Information om koordinatsystem. b) Information om satelliter."
+      ],
+      correct: 0 },
+    { text: "Beskriv tre exempel där GIS används i trafik och transporter.",
+      options: [
+        "1. Trafikplanering, 2. Fordonsflottor, 3. Reseplanering.",
+        "1. Väderprognoser, 2. Jordbruk, 3. Skogsbruk.",
+        "1. Sjukvård, 2. Fastighetsvärdering, 3. Brottsbekämpning.",
+        "1. Spelutveckling, 2. Filmproduktion, 3. Musikskapande."
+      ],
+      correct: 0 },
+    { text: "What is the application of GPS in research?",
+      options: ["all above (multiple valid research fields)", "Only in urban planning", "Only in marine biology", "Only in computer science"],
+      correct: 0 },
+    { text: "What is Kartprojektioner/Map projections and why is it important? Define three popular map projections?",
+      options: [
+        "Metoder för att representera jordens yta på platt karta. Ex: Mercator, Robinson, Lambert konisk konform.",
+        "Metoder för GPS-tracking. Ex: WGS84, RT90, SWEREF.",
+        "Sätt att fota jorden från rymden. Ex: LEO, MEO, GEO.",
+        "Metoder för ruttplanering. Ex: Dijkstra, A*, Bellman-Ford."
+      ],
+      correct: 0 },
+    { text: "Vilka är de geometriska grundelementen i GIS (More than one answer)",
+      options: ["Punkt", "Linje", "Polygon", "Pixel"],
+      correct: [0, 1, 2], multi: true },
+    { text: "Definiera kortfattat vad rasterstrukturen är. Redogör också kortfattat för dess för- och nackdelar.",
+      options: [
+        "Representeras genom regelbundna rutnät/pixlar. Fördel: kontinuerliga fenomen. Nackdel: tar stor datamängd.",
+        "Representeras med punkter, linjer och polygoner. Fördel: topologiska relationer. Nackdel: otydlig.",
+        "Representeras via GPS-satelliter. Fördel: rörlig. Nackdel: tappar signal.",
+        "En typ av relationsdatabas. Fördel: snabba sökningar. Nackdel: ingen spatial data."
+      ],
+      correct: 0 }
+  ],
+
+  /* ---- GIK2KM Dugga A (Data Analytics, Sampling, Statistik) ---- */
+  gik2km_duggaA: [
+    { text: "Big Data starts with and ends at?",
+      options: [
+        "When it doesn’t fit into excel but is not a high performance computation issue",
+        "When it requires a supercomputer",
+        "When you use Machine Learning",
+        "When the dataset is smaller than 1 GB"
+      ],
+      correct: 0 },
+    { text: "What is the purpose of outlier detection?",
+      options: [
+        "To identify and remove outliers from the dataset",
+        "To cluster similar variables",
+        "To generate random noise",
+        "To increase the overall variance of the data"
+      ],
+      correct: 0 },
+    { text: "An algorithm that separates cat pictures from dog pictures is a",
+      options: ["classification algorithm", "regression algorithm", "clustering algorithm", "reinforcement algorithm"],
+      correct: 0 },
+    { text: "If the significance level is set to 5%, i.e. 0.05 and you compute a p-value of 0.045. Would you then reject the null hypothesis?",
+      options: ["Ja / Yes", "Nej / No"],
+      correct: 0 },
+    { text: "What is the purpose of data preprocessing",
+      options: [
+        "To transform raw data into a usable format for analysis",
+        "To delete the database",
+        "To visualize the final results",
+        "To write the research paper"
+      ],
+      correct: 0 },
+    { text: "What is the role of MapReduce in Big Data processing?",
+      options: [
+        "To perform parallel processing of large datasets",
+        "To compress files on a local hard drive",
+        "To create data visualizations",
+        "To map GPS coordinates onto a geographic system"
+      ],
+      correct: 0 },
+    { text: "Which one of the following is not a commonly used term in machine learning?",
+      options: ["model set", "training set", "test set", "validation set"],
+      correct: 0 },
+    { text: "Concerning hypothesis testing: What does the significance level mean?",
+      options: [
+        "The significance level is the probability of incorrectly rejecting the null hypothesis when it is in fact true",
+        "The probability of incorrectly rejecting the alternative hypothesis",
+        "The probability of correctly rejecting the null hypothesis when it is true",
+        "The exact confidence score of the dataset"
+      ],
+      correct: 0 },
+    { text: "We talked about Hadoop which supports what software paradigm",
+      options: ["Map Reduce", "Object Oriented Programming", "Functional Programming", "Agile Development"],
+      correct: 0 },
+    { text: "An ideal supervised machine learning algorithm achieves",
+      options: ["low bias and low variance", "high bias and low variance", "low bias and high variance", "high bias and high variance"],
+      correct: 0 },
+    { text: "We talked about the 4V of Big Data which, mark those who are NOT considered one of the four Vs",
+      options: ["Variablity", "Velociraptor", "Verocity", "Variance"],
+      correct: [0, 1, 2, 3], multi: true },
+    { text: "Which of the following is a common way to reduce overfitting?",
+      options: ["regularisation", "increasing complexity", "removing the validation set", "adding more features"],
+      correct: 0 },
+    { text: "Match these different methods to perform parallel computing to each other. (Identify the correct matching concept for Hadoop)",
+      options: [
+        "Software/Hardware solution to support the Map Reduce Paradigm",
+        "Your CPU can execute multiple tasks in parallel",
+        "Hardware accelerator for graphics",
+        "Software solution to link multiple computer to execute large parallel processed"
+      ],
+      correct: 0 },
+    { text: "One of the four Vs deals with human input, or difficulties to interpret data... Which one is it?",
+      options: ["Veracity", "Volume", "Velocity", "Value"],
+      correct: 0 },
+    { text: "When leaving a store you often have the choice to assess the level of service you have received (smiley buttons). At what level of measurement are the store collecting data?",
+      options: ["Ordinal", "Nominal", "Interval/ratio", "Object"],
+      correct: 0 },
+    { text: "Which one of the following performance metrics is often used to measure the similarity of text documents?",
+      options: ["Jaccard similarity", "RMSE", "Chi-Square", "ANOVA"],
+      correct: 0 },
+    { text: "The term 'elastic' in the context of cloud computing means what?",
+      options: [
+        "That computational nodes (instances) can be added and removed on the fly",
+        "That storage is unlimited",
+        "That algorithms can change their own structure",
+        "That physical hardware can stretch"
+      ],
+      correct: 0 },
+    { text: "The data analytics pipeline is made from different steps, order them from start to finish",
+      options: [
+        "data collection -> preprocessing -> data analytics -> visulaization -> communication of results",
+        "preprocessing -> data analytics -> data collection -> communication of results -> visulaization",
+        "data analytics -> data collection -> preprocessing -> visulaization -> communication of results",
+        "data collection -> visulaization -> preprocessing -> data analytics -> communication of results"
+      ],
+      correct: 0 },
+    { text: "What does a Chi-square Test of Independence assess?",
+      options: [
+        "Relationship between two categorical variables",
+        "Variance within groups",
+        "Correlation between continuous variables",
+        "Difference between group means"
+      ],
+      correct: 0 },
+    { text: "Which are the four 'Vs' defining 'big data' (select all that apply)",
+      options: ["Veracity", "Volume", "Velocity", "Vigor", "Vector", "Velcro", "Vicinity"],
+      correct: [0, 1, 2], multi: true },
+    { text: "We want to remove outliers using 2 standard deviations, order the following items to describe that process",
+      options: [
+        "compute the mean -> compute the standard deviation -> identify all points that are beyond mean +/- 2 standard deviations -> remove all points that you identified",
+        "identify points -> remove points -> compute mean -> compute standard deviation",
+        "compute the standard deviation -> remove all points -> compute mean -> identify points",
+        "remove points -> compute mean -> compute standard deviation -> identify points"
+      ],
+      correct: 0 },
+    { text: "A _____ is some kind of list or collection of the whole population of people/events/objects/documents that could be included in your survey",
+      options: ["sampling frame", "cluster", "node", "strata"],
+      correct: 0 },
+    { text: "several methods can be done during preprocessing, select the ones that fall into this category of preprocessing",
+      options: ["aggregation", "imputation", "sampling", "elongation"],
+      correct: [0, 1, 2], multi: true },
+    { text: "Indicate which level of measurement is being used in the given scenario: A student records the colour of dogs.",
+      options: ["Nominal", "Ordinal", "Integer", "Data frame", "Interval/ratio"],
+      correct: 0 },
+    { text: "You decide to get tested for COVID-19 based on mild symptoms. The test result says you do not have coronavirus, but you discover that you actually have it in another secondary test. What is this kind of error called?",
+      options: [
+        "Type II error (false negative)",
+        "Type I error (false positive)",
+        "Type III error (true positive)",
+        "Type IV error (true negative)"
+      ],
+      correct: 0 }
+  ],
+
+  /* ---- GIK2KM Dugga B (Web mining, NLP, Machine Learning) ---- */
+  gik2km_duggaB: [
+    { text: "Hubs and authorities is related to which of the following?",
+      options: ["Web structure mining", "Web usage mining", "Web content mining", "None of the above"],
+      correct: 0 },
+    { text: "Extracting knowledge by usage patterns, page visits and user profiles is related to which of the following?",
+      options: ["Web usage mining", "Web structure mining", "Web content mining", "None of the above"],
+      correct: 0 },
+    { text: "Polarity is used in which of the following",
+      options: ["Sentiment analysis", "Clustering", "Web content mining", "None of the above"],
+      correct: 0 },
+    { text: "Term document matrix is related to which of the following?",
+      options: ["Web content mining", "Web usage mining", "Web structure mining", "None of the above"],
+      correct: 0 },
+    { text: "Clickstream analysis related to which of the following?",
+      options: ["Web usage mining", "Web structure mining", "Web content mining", "None of the above"],
+      correct: 0 },
+    { text: "What is the name of the process of reducing inflected words to their root form? (Example: 'Fixing', 'Fixed' -> root word is 'Fix')",
+      options: ["Stemming", "Text-proofing", "Rooting", "Tokenizing"],
+      correct: 0 },
+    { text: "NLP is concerned with the interactions between computers and human (natural) languages.",
+      options: ["True", "False"],
+      correct: 0 },
+    { text: "Are 'summarization' and 'topic tracking' applications of Web mining?",
+      options: ["False", "True"],
+      correct: 0 },
+    { text: "You get a status code of '202' for a webpage. Are you ethically allowed to extract web content?",
+      options: ["False", "True"],
+      correct: 0 },
+    { text: "Text mining is used in which of the following application areas (More than one answer)",
+      options: ["Spam filtering", "Cybercrime prevention", "Risk Management", "Object detection"],
+      correct: [0, 1, 2], multi: true },
+    { text: "Corpus is a large and structured set of texts",
+      options: ["True", "False"],
+      correct: 0 },
+    { text: "The process of breaking up a long string into words is called:",
+      options: ["Tokenizing", "Lemmatizing", "Parsing", "Delimitation"],
+      correct: 0 },
+    { text: "Which one of the following is not a common model performance metric in machine learning?",
+      options: ["OLS", "RMSE", "AIC", "BIC"],
+      correct: 0 },
+    { text: "We have found that the following regression model fits our data: y = 5.3x - 9.7. What type of regression are we talking about here?",
+      options: ["Simple linear regression", "Multiple linear regression", "Multivariate linear regression", "Least linear regression"],
+      correct: 0 },
+    { text: "Which one of the following, out of a whole dataset, is a typical size of the training set?",
+      options: ["70%", "30%", "10%", "100%"],
+      correct: 0 },
+    { text: "Which one of the following never changes from iteration to iteration in the iterative k-means clustering algorithm once the algorithm is started?",
+      options: ["The value of k", "The centroid position", "The number of datapoints in any given cluster", "The silhouette score value"],
+      correct: 0 },
+    { text: "When you select which features of a dataset you should keep before applying a machine learning algorithm, in an ideal situation, you should keep the features that are:",
+      options: ["Relevant and not redundant", "Irrelevant and redundant", "Relevant and redundant", "Irrelevant and not redundant"],
+      correct: 0 },
+    { text: "Consider a situation where two machine learning models... Akaike information criterion value of Model 1 is lower than that of Model 2?",
+      options: ["False", "True"],
+      correct: 0 },
+    { text: "Principal component analysis is a dimensionality reduction technique... However, in this process the total variance is always reduced and hence information is always lost.",
+      options: ["False", "True"],
+      correct: 0 },
+    { text: "One-hot encoding refers to an integer mapping of categories.",
+      options: ["Falskt (False)", "Sant (True)"],
+      correct: 0 }
+  ]
+};
+
+/* =====================================================================
+   QUIZ DEFINITIONS
+===================================================================== */
+const QUIZZES = [
+  { id: "gik2jx_tentamen", name: "GIS Data (GIK2JX VT23)",
+    description: "Coordinate systems, Overlay analysis and Data models",
+    sections: [
+      { title: "GIS & Spatial Analysis", bank: "gik2jx", count: 15 }
+    ]
+  },
+  { id: "gik2km_duggaA", name: "Data Analytics (GIK2KM A)",
+    description: "Big Data, Sampling, Preprocessing & Statistics",
+    sections: [
+      { title: "ETL & Hypothesis Testing", bank: "gik2km_duggaA", count: 15 }
+    ]
+  },
+  { id: "gik2km_duggaB", name: "Machine Learning (GIK2KM B)",
+    description: "Web Mining, NLP and Model Training",
+    sections: [
+      { title: "Mining & ML Models", bank: "gik2km_duggaB", count: 18 }
+    ]
+  },
+  { id: "mixed_exam", name: "Master Pipeline (All Datasets)",
+    description: "Run the full stack: GIS, Data Analysis, ML & NLP",
+    sections: [
+      { title: "Geo-Data (GIK2JX)", bank: "gik2jx", count: 7 },
+      { title: "Data Pipeline (GIK2KM A)", bank: "gik2km_duggaA", count: 7 },
+      { title: "ML & NLP (GIK2KM B)", bank: "gik2km_duggaB", count: 7 }
+    ]
+  }
+];
+
+/* =====================================================================
+   STATE
+===================================================================== */
+let state = {
+  currentQuiz: null,
+  sections: [],
+  currentSection: 0,
+  userAnswers: [],
+  totalQ: 0,
+  totalCorrect: 0
+};
+
+/* =====================================================================
+   HELPERS
+===================================================================== */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function pickRandom(arr, n) { return shuffle(arr).slice(0, Math.min(n, arr.length)); }
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* =====================================================================
+   LOCAL STORAGE
+===================================================================== */
+const STORAGE_KEY = "data_ml_dashboard_v2";
+function loadHistory() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]; } catch{ return []; } }
+function saveResult(quizName, correct, total) {
+  const history = loadHistory();
+  const run = history.filter(r => r.quizId === state.currentQuiz.id).length + 1;
+  history.push({ quizId:state.currentQuiz.id, quizName, run, correct, total,
+    pct:Math.round((correct/total)*100), date:new Date().toLocaleString('en-US') });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+}
+function clearHistory() {
+  if (confirm("Are you sure you want to clear the session history logs?")) {
+    localStorage.removeItem(STORAGE_KEY); renderHistory();
+  }
+}
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  const history = loadHistory();
+  if (!history.length) { list.innerHTML='<p class="empty-state">No training data found. Initialize a test sequence to generate logs.</p>'; return; }
+  list.innerHTML = history.slice().reverse().map(r =>
+    `<div class="result-item">
+      <div><div class="label">${r.quizName} – Epoch ${r.run}</div><div class="meta">${r.date}</div></div>
+      <span class="score">Acc: ${r.pct}% (${r.correct}/${r.total})</span>
+    </div>`).join('')
+    + `<div style="margin-top:10px"><button class="btn btn-sm" onclick="clearHistory()" style="color:var(--red600);border-color:var(--red600);">Clear Logs</button></div>`;
+}
+
+/* =====================================================================
+   QUIZ GRID
+===================================================================== */
+function renderQuizGrid() {
+  document.getElementById('quiz-grid').innerHTML = QUIZZES.map(q => {
+    const total = q.sections.reduce((a,s)=>a+s.count,0);
+    return `<div class="quiz-card" onclick="startQuiz('${q.id}')">
+      <div class="qc-label">Dataset: ${total} nodes · ${q.sections.length} batch(es)</div>
+      <h3>${q.name}</h3>
+      <p>${q.description}</p>
+    </div>`;
+  }).join('');
+}
+
+/* =====================================================================
+   START QUIZ
+===================================================================== */
+function startQuiz(quizId) {
+  const quiz = QUIZZES.find(q => q.id===quizId);
+  state.currentQuiz = quiz;
+  state.currentSection = 0;
+  state.userAnswers = [];
+  state.totalQ = 0;
+  state.totalCorrect = 0;
+
+  state.sections = quiz.sections.map(sec => {
+    const pool = QB[sec.bank];
+    const picked = pickRandom(pool, sec.count);
+    const questions = picked.map(q => {
+      const indexed = q.options.map((opt,i)=>({opt,origIdx:i}));
+      const shuffledIndexed = shuffle(indexed);
+      const shuffledOptions = shuffledIndexed.map(s=>s.opt);
+      const newCorrect = q.multi
+        ? q.correct.map(ci => shuffledIndexed.findIndex(s=>s.origIdx===ci))
+        : shuffledIndexed.findIndex(s=>s.origIdx===q.correct);
+      return { ...q, shuffledOptions, newCorrect };
+    });
+    state.totalQ += questions.length;
+    return { title:sec.title, questions };
+  });
+
+  showScreen('screen-quiz');
+  renderSection();
+}
+
+/* =====================================================================
+   RENDER SECTION
+===================================================================== */
+function renderSection() {
+  const sec = state.sections[state.currentSection];
+  const secNum = state.currentSection+1;
+  const prevQ = state.sections.slice(0,state.currentSection).reduce((a,s)=>a+s.questions.length,0);
+  const qCount = sec.questions.length;
+
+  document.getElementById('progress-label').textContent = `Batch ${secNum} of ${state.sections.length}`;
+  document.getElementById('progress-count').textContent = `Node ${prevQ+1}–${prevQ+qCount} of ${state.totalQ}`;
+  document.getElementById('progress-fill').style.width = Math.round((prevQ/state.totalQ)*100)+'%';
+  document.getElementById('sec-label').textContent = `Clustering ${secNum}`;
+  document.getElementById('sec-title').textContent = sec.title;
+  document.getElementById('sec-badge').textContent = `${qCount} nodes active`;
+
+  if (!state.userAnswers[state.currentSection])
+    state.userAnswers[state.currentSection] = sec.questions.map(q => q.multi ? [] : null);
+
+  document.getElementById('questions-container').innerHTML =
+    sec.questions.map((q,qi) => renderQuestion(q,qi)).join('');
+
+  const btn = document.getElementById('next-section-btn');
+  btn.textContent = state.currentSection === state.sections.length-1 ? 'Compile Results →' : 'Run Next Batch →';
+  btn.disabled = false;
+}
+
+function renderQuestion(q, qi) {
+  const L = ['0','1','2','3','4','5']; // Zero-indexed for tech feel
+  const note = q.multi ? `<div class="multi-note">Array input required – select all valid parameters</div>` : '';
+  const opts = q.shuffledOptions.map((opt,oi)=>
+    `<button class="option-btn" id="opt-${qi}-${oi}" onclick="selectOption(${qi},${oi})">
+      <span class="opt-letter">[${L[oi]}]</span><span>${opt}</span>
+    </button>`).join('');
+  return `<div class="question-card" id="qcard-${qi}">
+    <div class="q-num">Data Point [${qi}]</div>${note}
+    <div class="q-text">${q.text}</div>
+    <div class="options" id="opts-${qi}">${opts}</div>
+    <div id="feedback-${qi}"></div>
+  </div>`;
+}
+
+/* =====================================================================
+   SELECTION
+===================================================================== */
+function selectOption(qi, oi) {
+  const q = state.sections[state.currentSection].questions[qi];
+  const answers = state.userAnswers[state.currentSection];
+  if (q.multi) {
+    const sel = answers[qi];
+    const idx = sel.indexOf(oi);
+    if (idx===-1) sel.push(oi); else sel.splice(idx,1);
+    q.shuffledOptions.forEach((_,opti) =>
+      document.getElementById(`opt-${qi}-${opti}`).classList.toggle('selected', sel.includes(opti)));
+  } else {
+    answers[qi] = oi;
+    q.shuffledOptions.forEach((_,opti) => document.getElementById(`opt-${qi}-${opti}`).classList.remove('selected'));
+    document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  }
+}
+
+/* =====================================================================
+   NEXT SECTION / FINISH
+===================================================================== */
+function nextSection() {
+  const sec = state.sections[state.currentSection];
+  const answers = state.userAnswers[state.currentSection];
+
+  for (let qi=0; qi<sec.questions.length; qi++) {
+    const q = sec.questions[qi];
+    if (q.multi ? (!answers[qi]||answers[qi].length===0) : answers[qi]===null) {
+      alert("Error: Missing values. Please process all data points before running the batch."); return;
+    }
+  }
+
+  for (let qi=0; qi<sec.questions.length; qi++) {
+    const q = sec.questions[qi];
+    const ans = answers[qi];
+    let isCorrect;
+    if (q.multi) {
+      isCorrect = [...ans].sort().join(',') === [...q.newCorrect].sort().join(',');
+      q.shuffledOptions.forEach((_,oi) => {
+        const btn = document.getElementById(`opt-${qi}-${oi}`);
+        if (btn) { btn.disabled=true;
+          if (q.newCorrect.includes(oi)) btn.classList.add('correct');
+          else if (ans.includes(oi)) btn.classList.add('wrong');
+        }
+      });
+    } else {
+      isCorrect = ans === q.newCorrect;
+      q.shuffledOptions.forEach((_,oi) => {
+        const btn = document.getElementById(`opt-${qi}-${oi}`);
+        if (btn) { btn.disabled=true;
+          if (oi===q.newCorrect) btn.classList.add('correct');
+          else if (oi===ans) btn.classList.add('wrong');
+        }
+      });
+    }
+    if (isCorrect) state.totalCorrect++;
+    const fb = document.getElementById(`feedback-${qi}`);
+    if (fb) fb.innerHTML = isCorrect
+      ? `<div class="q-feedback ok"><span style="font-family:var(--font-mono)">> TRUE</span></div>`
+      : `<div class="q-feedback err"><span style="font-family:var(--font-mono)">> FALSE (Expected values marked green)</span></div>`;
+  }
+
+  const btn = document.getElementById('next-section-btn');
+  btn.disabled=true; btn.textContent='Processing...';
+  setTimeout(() => {
+    if (state.currentSection < state.sections.length-1) {
+      state.currentSection++; renderSection(); window.scrollTo({top:0,behavior:'smooth'});
+    } else { showResults(); }
+  }, 1400);
+}
+
+/* =====================================================================
+   RESULTS
+===================================================================== */
+function showResults() {
+  const total=state.totalQ, correct=state.totalCorrect;
+  const pct=Math.round((correct/total)*100);
+  saveResult(state.currentQuiz.name, correct, total);
+
+  document.getElementById('result-quiz-name').textContent = `// RUN: ${state.currentQuiz.name}`;
+  document.getElementById('result-score').textContent = `${correct}/${total}`;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = total-correct;
+  document.getElementById('stat-pct').textContent = pct+'%';
+
+  const g = document.getElementById('result-grade');
+  if (pct>=80){g.textContent='Status: Optimal (Pass with Distinction)';g.className='grade-badge grade-vg';}
+  else if(pct>=60){g.textContent='Status: Acceptable (Pass)';g.className='grade-badge grade-g';}
+  else{g.textContent='Status: Underfitting (Fail)';g.className='grade-badge grade-u';}
+
+  document.getElementById('review-container').innerHTML = state.sections.map((sec,si) => {
+    const answers = state.userAnswers[si]||[];
+    const items = sec.questions.map((q,qi) => {
+      const ans = answers[qi];
+      let isCorrect = q.multi
+        ? (ans ? [...ans].sort().join(',') === [...q.newCorrect].sort().join(',') : false)
+        : ans === q.newCorrect;
+      const chosen = q.multi
+        ? (ans&&ans.length ? ans.map(i=>q.shuffledOptions[i]).join(' | ') : 'NULL')
+        : (ans!=null ? q.shuffledOptions[ans] : 'NULL');
+      const right = q.multi
+        ? q.newCorrect.map(i=>q.shuffledOptions[i]).join(' | ')
+        : q.shuffledOptions[q.newCorrect];
+      return `<div class="review-item ${isCorrect?'ok':'err'}">
+        <span class="review-icon">${isCorrect?'[1]':'[0]'}</span>
+        <div>
+          <div style="font-weight:600;margin-bottom:4px;">${q.text.length>90?q.text.substring(0,90)+'…':q.text}</div>
+          ${!isCorrect?`<div style="font-size:12px;margin-top:4px;opacity:0.9;font-family:var(--font-mono);line-height:1.5;">Output: ${chosen}<br>Expected: ${right}</div>`:''}
+        </div>
+      </div>`;
+    }).join('');
+    return `<div class="review-section"><h3>Batch ${si+1}: ${sec.title}</h3>${items}</div>`;
+  }).join('');
+
+  showScreen('screen-result');
+  renderHistory();
+}
+
+/* =====================================================================
+   NAV
+===================================================================== */
+function goHome() { showScreen('screen-start'); renderHistory(); }
+function retakeQuiz() { if (state.currentQuiz) startQuiz(state.currentQuiz.id); }
+
+/* INIT */
+renderQuizGrid();
+renderHistory();
+</script>
+</body>
+</html>
